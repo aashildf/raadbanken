@@ -35,3 +35,10 @@ export interface Vote {
   comment: string | null;
   createdAt: Timestamp | null;
 }
+
+/** Leser et problem-dokument og rydder slugen (noen har fått med et
+    linjeskift i databasen, f.eks. "forstuing\n", og matcher da ingen
+    underkategori). */
+export function toProblem(id: string, data: Omit<Problem, "id">): Problem {
+  return { ...data, id, slug: (data.slug ?? "").trim() };
+}

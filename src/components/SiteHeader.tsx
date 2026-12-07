@@ -10,7 +10,6 @@ import { SiteMenu } from "@/components/SiteMenu";
 import { SignInMenu } from "@/components/SignInMenu";
 import { SecondaryButton } from "@/components/Button";
 import { Paper } from "@/components/Paper";
-import { RavnLogo } from "@/components/RavnLogo";
 import { IconSearch, IconChevronDown, IconArrowRight } from "@/components/icons";
 
 // Navbar — gjenskapt 1:1 fra
@@ -84,7 +83,7 @@ export function SiteHeader() {
         {
           // Samme farge som heroen (#faf5ea). Litt gjennomsiktig + blur på
           // forsiden etter scroll, så innhold som glir under fortsatt anes.
-          background: isHome && scrolled ? "rgba(250,245,234,0.94)" : "#faf5ea",
+          background: isHome && scrolled ? "rgba(239,234,222,0.94)" : "#faf5ea",
           backdropFilter: isHome ? "blur(10px)" : undefined,
           WebkitBackdropFilter: isHome ? "blur(10px)" : undefined,
           "--focus-ring": "#a93415",
@@ -96,16 +95,23 @@ export function SiteHeader() {
         className="relative z-10 mx-auto flex h-16 items-center gap-8 [@media(min-width:981px)]:h-[76px]"
         style={{ maxWidth: 1480, paddingInline: "clamp(20px,3vw,40px)" }}
       >
-        {/* Venstre: animert Ravn-logo (se RavnLogo.tsx), lenker til forsiden.
-            Lenkens navn kommer fra logoens alt-tekst, "Ravn". */}
+        {/* Venstre: Rådbanken-logoen (beskåret fra public/logo/radbanken-logo_4A4B36.svg),
+            lenker til forsiden. Lenkens navn kommer fra alt-teksten. */}
         <Link href="/" className="flex shrink-0 items-center transition-opacity active:opacity-70">
-          <RavnLogo className="h-[52px] w-[81px] [@media(min-width:981px)]:h-[64px] [@media(min-width:981px)]:w-[100px]" />
+          <Image
+            src="/logo/radbanken-logo-oliven.png"
+            alt="Rådbanken"
+            width={873}
+            height={419}
+            priority
+            className="h-10 w-auto [@media(min-width:981px)]:h-[54px]"
+          />
         </Link>
 
-        {/* Midten: Utforsk (mega-meny), Nordisk råd, Om Rådbanken — skjult
+        {/* Midten: Utforsk (mega-meny), Norske klestradisjoner, Om Rådbanken — skjult
             under 981px, hamburger overtar der (se høyre-klyngen). */}
         <nav
-          className="hidden items-center gap-9 [@media(min-width:981px)]:flex"
+          className="hidden items-center gap-6 [@media(min-width:981px)]:flex [@media(min-width:1200px)]:gap-9"
           style={{ marginInline: "auto", color: "#111110" }}
           onMouseLeave={scheduleMegaClose}
         >
@@ -129,7 +135,7 @@ export function SiteHeader() {
                 onMouseEnter={keepMegaOpen}
                 onMouseLeave={scheduleMegaClose}
               >
-                <div className="relative overflow-hidden" style={{ background: "#f5eee0", padding: 6, boxShadow: "inset 0 0 0 1px #6d685c, 0 24px 48px rgba(17,17,16,.28)" }}>
+                <div className="relative overflow-hidden" style={{ background: "#EFEADE", padding: 6, boxShadow: "inset 0 0 0 1px #6d685c, 0 24px 48px rgba(17,17,16,.28)" }}>
                   <Paper id="mega" variant="light" />
                   <div
                     className="relative z-[3] grid gap-9"
@@ -217,22 +223,22 @@ export function SiteHeader() {
           </div>
 
           <Link
-            href="/artikkel/nordisk-rad"
-            className="border-b border-transparent py-2 text-[13px] font-normal uppercase tracking-[0.2em] transition-colors hover:border-[#a93415] hover:text-[#a93415]"
+            href="/artikkel/norske-klestradisjoner"
+            className="whitespace-nowrap border-b border-transparent py-2 text-[13px] font-normal uppercase tracking-[0.2em] transition-colors hover:border-[#a93415] hover:text-[#a93415]"
           >
-            Nordisk råd
+            Norske klestradisjoner
           </Link>
           <Link
             href="/om-oss"
-            className="border-b py-2 text-[13px] font-normal uppercase tracking-[0.2em] transition-colors hover:border-[#a93415] hover:text-[#a93415]"
+            className="whitespace-nowrap border-b py-2 text-[13px] font-normal uppercase tracking-[0.2em] transition-colors hover:border-[#a93415] hover:text-[#a93415]"
             style={pathname === "/om-oss" ? { color: "#111110", borderBottomColor: "#a93415" } : { borderBottomColor: "transparent" }}
           >
-            Om RAVN
+            Om Rådbanken
           </Link>
         </nav>
 
         {/* Høyre: søk, logg inn, del et råd (desktop), hamburger (<981px). */}
-        <div className="flex shrink-0 items-center gap-5" style={{ color: "#111110" }}>
+        <div className="ml-auto flex shrink-0 items-center gap-5" style={{ color: "#111110" }}>
           <button
             aria-label="Søk"
             onClick={(e) => {
@@ -251,7 +257,7 @@ export function SiteHeader() {
             <SignInMenu />
           </div>
           <div className="hidden [@media(min-width:981px)]:block">
-            <SecondaryButton href="/del-rad" tone="forest" className="!px-6 !py-[14px] !text-[11px]">
+            <SecondaryButton href="/del-rad" tone="outline" className="!h-[42px] !px-[22px] !py-0">
               Del et råd
             </SecondaryButton>
           </div>

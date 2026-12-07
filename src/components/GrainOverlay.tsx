@@ -59,9 +59,12 @@ export function GrainOverlay() {
     pathname === "/alle" ||
     pathname === "/del-rad" ||
     pathname === "/om-oss" ||
-    pathname === "/artikkel/nordisk-rad" ||
+    pathname === "/artikkel/norske-klestradisjoner" ||
+    pathname === "/ravneradet" ||
+    pathname.startsWith("/artikkel/islandske-urter") ||
     pathname.startsWith("/kategori/") ||
-    pathname.startsWith("/problem/");
+    pathname.startsWith("/problem/") ||
+    pathname.startsWith("/remedy/");
   if (hasOwnPaper) return null;
 
   return (

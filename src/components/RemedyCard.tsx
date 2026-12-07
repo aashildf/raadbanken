@@ -66,7 +66,7 @@ export function RemedyCard({
   const titleClassName =
     "relative text-inherit no-underline transition-colors duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] delay-[60ms] after:absolute after:inset-0 after:rounded-[6px] hover:text-[#a93415]";
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-[6px] bg-[#faf5ea] shadow-[inset_0_0_0_1px_#d9d2c1] transition-shadow duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] delay-[60ms] hover:shadow-[inset_0_0_0_1px_#a93415] focus-within:shadow-[inset_0_0_0_1px_#a93415]">
+    <article className="relative flex flex-col overflow-hidden rounded-[6px] bg-[#EFEADE] shadow-[inset_0_0_0_1px_#d9d2c1] transition-shadow duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] delay-[60ms] hover:shadow-[inset_0_0_0_1px_#a93415] focus-within:shadow-[inset_0_0_0_1px_#a93415]">
       <Paper id={`rcard-${remedy.id}`} variant="light" />
       <div className="relative z-10 flex flex-1 flex-col px-3 pb-3.5 pt-3">
         {image && <CardImage src={image} alt="" />}
@@ -124,7 +124,7 @@ export function RemedyCard({
 
 export function RemedyCardCompact({ remedy, categoryLabel, image }: { remedy: Remedy; categoryLabel: string; image?: string }) {
   return (
-    <article className="relative flex items-center gap-3.5 overflow-hidden rounded-[6px] bg-[#faf5ea] p-2.5 shadow-[inset_0_0_0_1px_#d9d2c1] transition-shadow duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] delay-[60ms] hover:shadow-[inset_0_0_0_1px_#a93415] focus-within:shadow-[inset_0_0_0_1px_#a93415]">
+    <article className="relative flex items-center gap-3.5 overflow-hidden rounded-[6px] bg-[#EFEADE] p-2.5 shadow-[inset_0_0_0_1px_#d9d2c1] transition-shadow duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] delay-[60ms] hover:shadow-[inset_0_0_0_1px_#a93415] focus-within:shadow-[inset_0_0_0_1px_#a93415]">
       <Paper id={`rcard-row-${remedy.id}`} variant="light" />
       {image && (
         <div className="relative z-10 w-[76px] shrink-0">

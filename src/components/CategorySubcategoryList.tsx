@@ -55,7 +55,7 @@ export function CategorySubcategoryList({
           const Icon = CATEGORY_ICON[sub.problemSlugs[0]];
           return (
             <li key={sub.id} className="flex">
-              <article className="relative flex flex-1 flex-col overflow-hidden rounded-[6px] bg-[#faf5ea] shadow-[inset_0_0_0_1px_#d4c9b3] transition-[background-color,box-shadow] duration-[600ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] hover:bg-[#f0e5cf] hover:shadow-[inset_0_0_0_1px_#6d685c] focus-within:bg-[#f0e5cf] focus-within:shadow-[inset_0_0_0_1px_#6d685c]">
+              <article className="relative flex flex-1 flex-col overflow-hidden rounded-[6px] bg-[#EFEADE] shadow-[inset_0_0_0_1px_#d4c9b3] transition-[background-color,box-shadow] duration-[600ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] hover:bg-[#f0e5cf] hover:shadow-[inset_0_0_0_1px_#6d685c] focus-within:bg-[#f0e5cf] focus-within:shadow-[inset_0_0_0_1px_#6d685c]">
                 <Paper id={`scard-${sub.id}`} variant="light" />
                 <div className="relative z-10 flex flex-1 flex-col gap-3.5 px-[22px] pb-[18px] pt-6">
                   <h3 className="font-lora m-0 flex items-center gap-3 text-[22px] leading-[1.2] text-[#111110]">

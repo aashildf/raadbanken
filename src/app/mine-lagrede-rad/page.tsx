@@ -10,7 +10,7 @@ import { castVote } from "@/lib/votes";
 import { setSaved } from "@/lib/saves";
 import { RemedyPreviewModal } from "@/components/RemedyPreviewModal";
 import { IconHeart } from "@/components/icons";
-import type { Problem, Remedy } from "@/lib/types";
+import { toProblem, type Problem, type Remedy } from "@/lib/types";
 
 export default function MineLagredeRadPage() {
   const uid = useAnonAuth();
@@ -26,7 +26,7 @@ export default function MineLagredeRadPage() {
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "problems"), (snap) => {
-      setProblems(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Problem, "id">) })));
+      setProblems(snap.docs.map((d) => toProblem(d.id, d.data() as Omit<Problem, "id">)));
     });
     return unsub;
   }, []);
@@ -101,7 +101,7 @@ export default function MineLagredeRadPage() {
     <main className="min-h-full bg-paper">
       <div className="mx-auto w-full max-w-4xl px-5 py-14 sm:py-20" style={{ paddingInline: "var(--page-pad)" }}>
         <Link href="/" className="text-sm text-ink-soft hover:text-ink">
-          &larr; Tilbake til RAVN
+          &larr; Tilbake til Rådbanken
         </Link>
 
         <header className="mt-8">

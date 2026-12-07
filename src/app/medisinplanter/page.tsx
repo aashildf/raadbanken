@@ -4,8 +4,8 @@ import { MEDICINAL_PLANTS, plantOfTheMonth } from "@/lib/plants";
 import { PLANT_ICON } from "@/components/icons";
 
 export const metadata = {
-  title: "Medisinplanter | RAVN",
-  description: "Oversikt over medisinplanter og urter i RAVN, med tradisjonell bruk og bakgrunn.",
+  title: "Medisinplanter | Rådbanken",
+  description: "Oversikt over medisinplanter og urter i Rådbanken, med tradisjonell bruk og bakgrunn.",
 };
 
 // Flyttet hit fra forsiden ("I fokus: Medisinplanter") — hører naturlig hjemme
@@ -35,7 +35,7 @@ export default function MedisinplanterPage() {
     <main className="min-h-full bg-paper">
       <div className="mx-auto w-full max-w-[var(--content-max)] px-5 py-14 sm:py-20" style={{ paddingInline: "var(--page-pad)" }}>
         <Link href="/" className="text-sm text-ink-soft hover:text-ink">
-          &larr; Tilbake til RAVN
+          &larr; Tilbake til Rådbanken
         </Link>
 
         <header className="mt-8">

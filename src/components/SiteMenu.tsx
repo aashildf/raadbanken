@@ -77,7 +77,7 @@ export function SiteMenu({ tone = "#3D2E3A" }: { tone?: string }) {
               <div className="relative z-10 flex min-h-full flex-col gap-[22px] px-5 pb-7 pt-2">
                 <div className="flex h-14 items-center justify-between">
                   <Link href="/" onClick={closeMenu} className="flex items-center">
-                    <Image src="/ravn/ravn-logo.png" alt="RAVN" width={282} height={271} className="h-10 w-auto" />
+                    <Image src="/logo/radbanken-logo-trim.png" alt="Rådbanken" width={424} height={209} className="h-11 w-auto" />
                   </Link>
                   <button
                     onClick={closeMenu}
@@ -160,7 +160,7 @@ export function SiteMenu({ tone = "#3D2E3A" }: { tone?: string }) {
                         <Link
                           href={cat.href}
                           onClick={closeMenu}
-                          className="flex min-h-[52px] items-center gap-2.5 rounded-[6px] bg-[#111110] px-3 py-2.5 font-figtree text-sm font-semibold text-[#f5eee0] shadow-[inset_0_0_0_2px_transparent] transition-colors hover:bg-[#efe6cf] hover:text-[#111110] hover:shadow-[inset_0_0_0_2px_#a93415]"
+                          className="flex min-h-[52px] items-center gap-2.5 rounded-[6px] bg-[#111110] px-3 py-2.5 font-figtree text-sm font-semibold text-[#f5eee0] shadow-[inset_0_0_0_2px_transparent] transition-colors hover:bg-[#EFEADE] hover:text-[#111110] hover:shadow-[inset_0_0_0_2px_#a93415]"
                         >
                           <svg viewBox="0 0 24 24" aria-hidden className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
                             <path d={cat.d} />

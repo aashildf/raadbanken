@@ -1,6 +1,6 @@
 // Myk, uskarp løvskygge — eksakt oppskrift fra
 // design/design_handoff_radbanken_forside/bredde-og-bladskygger.md. Brukes
-// kun to steder (Intro øvre høyre, Nordisk råd nedre venstre speilet), ikke
+// kun to steder (Intro øvre høyre, Norske klestradisjoner nedre venstre speilet), ikke
 // som generell pynt andre steder.
 const LEAVES: [number, number, number][] = [
   [60, 40, -30],

@@ -121,7 +121,7 @@ export function RemedyPreviewModal({
         style={{
           width: "min(680px, calc(100vw - 32px))",
           maxHeight: "calc(100dvh - 48px)",
-          background: "#faf5ea",
+          background: "#EFEADE",
           boxShadow: "inset 0 0 0 1.5px #6d685c, 0 30px 70px rgba(17,17,16,.35)",
           opacity: visible ? 1 : 0,
           transform: visible ? "none" : "translateY(12px)",
@@ -144,7 +144,7 @@ export function RemedyPreviewModal({
           <button
             onClick={handleClose}
             aria-label="Lukk forhåndsvisning"
-            className="absolute right-[26px] top-[26px] z-10 grid h-11 w-11 place-items-center rounded-[2px] bg-[#faf5ea] text-[#111110] shadow-[inset_0_0_0_1px_#6d685c] transition-colors duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] delay-[60ms] hover:bg-[#111110] hover:text-[#f5eee0]"
+            className="absolute right-[26px] top-[26px] z-10 grid h-11 w-11 place-items-center rounded-[2px] bg-[#EFEADE] text-[#111110] shadow-[inset_0_0_0_1px_#6d685c] transition-colors duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] delay-[60ms] hover:bg-[#111110] hover:text-[#f5eee0]"
           >
             <IconX className="h-[18px] w-[18px]" />
           </button>
@@ -167,7 +167,7 @@ export function RemedyPreviewModal({
             </ul>
             {remedy.description && <p className="m-1 mt-1 text-[17px] leading-[1.6] text-[#3d3a33]">{remedy.description}</p>}
             {note && (
-              <p className="m-0 flex items-start gap-2.5 rounded-[2px] bg-[#e9e3d6] px-4 py-3.5 text-sm leading-[1.5] text-[#3d3a33]">
+              <p className="m-0 flex items-start gap-2.5 rounded-[2px] bg-[#DBDAD0] px-4 py-3.5 text-sm leading-[1.5] text-[#3d3a33]">
                 <IconAlertTriangle className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#6d685c]" />
                 <span>{note}</span>
               </p>
@@ -176,7 +176,7 @@ export function RemedyPreviewModal({
 
           <div
             className="sticky bottom-0 z-[1] mt-auto flex flex-wrap items-center gap-2.5 px-[34px] pb-[22px] pt-[18px] max-[560px]:px-5"
-            style={{ background: "linear-gradient(to bottom, rgba(250,245,234,0), #faf5ea 26%)" }}
+            style={{ background: "linear-gradient(to bottom, rgba(239,234,222,0), #faf5ea 26%)" }}
           >
             <SecondaryButton
               tone="olive"

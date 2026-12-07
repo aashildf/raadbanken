@@ -1,6 +1,6 @@
 // "Ukens boktips" — data-drevet i stedet for to hardkodede blokker i
-// page.tsx, siden Åshild skal legge til flere bøker (og flere bilder per
-// bok) etter hvert. Teksten i `blurb`/`review` er hennes egne, skrevne
+// page.tsx, siden jeg skal legge til flere bøker (og flere bilder per
+// bok) etter hvert. Teksten i `blurb`/`review` er mine egne, skrevne
 // omtaler av disse offentlig tilgjengelige (public domain) bøkene fra
 // Project Gutenberg, ikke utdrag fra selve bøkene.
 export type BookTip = {

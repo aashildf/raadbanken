@@ -17,7 +17,7 @@ import { SecondaryButton } from "@/components/Button";
 import { Paper } from "@/components/Paper";
 import { CATEGORY_ICON, IconSprig } from "@/components/icons";
 import { ShareAdviceBox } from "@/components/ShareAdviceBox";
-import type { Problem, Remedy, Vote } from "@/lib/types";
+import { toProblem, type Problem, type Remedy, type Vote } from "@/lib/types";
 
 export default function RemediesPage({
   params,
@@ -40,7 +40,7 @@ export default function RemediesPage({
   useEffect(() => {
     const unsub = onSnapshot(doc(db, "problems", problemId), (snap) => {
       if (snap.exists()) {
-        setProblem({ id: snap.id, ...(snap.data() as Omit<Problem, "id">) });
+        setProblem(toProblem(snap.id, snap.data() as Omit<Problem, "id">));
       }
     });
     return unsub;
@@ -131,7 +131,7 @@ export default function RemediesPage({
   const RankIcon = (problem && CATEGORY_ICON[problem.slug]) || IconSprig;
 
   return (
-    <main className="relative flex min-h-screen flex-col" style={{ background: "#efe6cf" }}>
+    <main className="relative flex min-h-screen flex-col" style={{ background: "#EFEADE" }}>
       {/* Sidehode — mørk skogsgrønn, matcher fasit/mal-liste-dybde.html sin
           .phead-variant (samme farge/stil som navbaren, ikke den lyse
           standardvarianten). */}
@@ -163,7 +163,7 @@ export default function RemediesPage({
           </div>
 
           <div className="flex items-center gap-5">
-            <span className="grid h-[76px] w-[76px] shrink-0 place-items-center rounded-[6px]" style={{ background: "#efe6cf", color: "#111110" }}>
+            <span className="grid h-[76px] w-[76px] shrink-0 place-items-center rounded-[6px]" style={{ background: "#EFEADE", color: "#111110" }}>
               <RankIcon className="h-[38px] w-[38px]" />
             </span>
             <div className="flex flex-col gap-1.5">
@@ -189,7 +189,7 @@ export default function RemediesPage({
           av siten etter hvert skal bruke. Ingen fabrikkerte filter-chips
           eller "Prøvd av"-tall her (se RemedyCard-kommentaren) — bare et ekte
           sorteringsvalg (stemmer/nyeste), som vi faktisk har data til. */}
-      <section className="relative flex-1" style={{ background: "#efe6cf" }}>
+      <section className="relative flex-1" style={{ background: "#EFEADE" }}>
         <div
           className="relative z-10 mx-auto flex flex-col gap-[22px]"
           style={{ maxWidth: 1480, paddingInline: "clamp(20px,3vw,40px)", paddingBlock: "36px 72px" }}
@@ -230,7 +230,7 @@ export default function RemediesPage({
                   <li key={r.id} className="flex">
                     <RemedyCard
                       remedy={r}
-                      categoryLabel={topCategory?.name ?? "RAVN"}
+                      categoryLabel={topCategory?.name ?? "Rådbanken"}
                       image={REMEDY_IMAGES[r.title]?.src}
                       isVoted={myVote === "up"}
                       onToggleVote={() => handleVote(r.id, "up")}

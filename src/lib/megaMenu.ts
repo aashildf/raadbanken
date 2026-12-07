@@ -18,31 +18,29 @@ export const MEGA_CATEGORIES = TOP_CATEGORIES.map((cat) => ({
 // "Snarveier" i mega-menyen — fasiten listet fem (inkl. "Plager A–Å"), men
 // den siden finnes ikke i kodebasen ennå, så den er droppet i stedet for å
 // peke til en side som ikke stemmer med lenketeksten. "Trending lifehacks"
-// og "Toppen av visdom" peker til de to navngitte seksjonene på forsiden
-// (id="nye-trender"/"toppen-av-visdom" i src/app/page.tsx) — lagt til etter
-// at "Lifehacks" ble tatt ut som egen (tom) kategori, se TOP_CATEGORIES.
+// peker til seksjonen "Nye trender" på forsiden (id="nye-trender" i
+// src/app/page.tsx). "Toppen av visdom" er fjernet sammen med seksjonen.
 // Ingen "Alle råd" her — det er samme destinasjon (/alle) som "Se alle
 // kategorier" nederst i Kategorier-kolonnen, og å ha begge var en duplikat
 // lenke to steder i samme meny.
 export const MEGA_SHORTCUTS = [
   { label: "Trending lifehacks", href: "/#nye-trender" },
-  { label: "Toppen av visdom", href: "/#toppen-av-visdom" },
   { label: "Medisinplanter", href: "/medisinplanter" },
   { label: "Historie og kultur", href: "/historie" },
   { label: "Mine lagrede råd", href: "/mine-lagrede-rad" },
 ] as const;
 
 // Mobilmenyens flate lenkeliste (komponent-navbar.html, .mm__links) — slår
-// sammen de to øverste nav-lenkene (Nordisk råd/Om Rådbanken) og snarveiene
+// sammen de to øverste nav-lenkene (Norske klestradisjoner/Om Rådbanken) og snarveiene
 // over i én liste, siden mobilpanelet ikke har plass til et eget mega-nivå.
 export const MOBILE_LINKS = [
   { label: "Alle råd", href: "/alle" },
   { label: "Trending lifehacks", href: "/#nye-trender" },
-  { label: "Toppen av visdom", href: "/#toppen-av-visdom" },
   { label: "Medisinplanter", href: "/medisinplanter" },
-  { label: "Nordisk råd", href: "/artikkel/nordisk-rad" },
+  { label: "Norske klestradisjoner", href: "/artikkel/norske-klestradisjoner" },
+  { label: "Ravnerådet", href: "/ravneradet" },
   { label: "Historie og kultur", href: "/historie" },
-  { label: "Om RAVN", href: "/om-oss" },
+  { label: "Om Rådbanken", href: "/om-oss" },
   { label: "Mine lagrede råd", href: "/mine-lagrede-rad" },
 ] as const;
 

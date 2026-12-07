@@ -9,14 +9,14 @@ import { IconArrowRight } from "@/components/icons";
 
 // Plager som faktisk finnes i Rådbanken, så et søk på placeholder-ordet gir
 // treff (handoffens ordliste var eksempler fra prototypen).
-const WORDS = ["hoste", "tett sluk", "hodepine", "myggstikk", "halsbrann", "rustflekker"];
+export const WORDS = ["hoste", "tett sluk", "hodepine", "myggstikk", "halsbrann", "rustflekker"];
 
 // Skrivende placeholder — design_handoff_radbanken_mor, del B. Ett tegn per
 // 70 ms, pause 24 tick når ordet er skrevet og 5 tick når det er slettet,
 // markøren blinker hvert 530 ms. Under markørens "av"-fase står et smalt
 // mellomrom, så teksten ikke hopper. Ved redusert bevegelse: første ord,
 // statisk.
-function useTypingPlaceholder(words: string[]) {
+export function useTypingPlaceholder(words: string[]) {
   const [text, setText] = useState(words[0]);
   const [blink, setBlink] = useState(true);
   const [animated, setAnimated] = useState(false);

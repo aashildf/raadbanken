@@ -11,7 +11,7 @@ import { HEALTH_SUBCATEGORIES, TOP_CATEGORIES, slugify } from "@/lib/categories"
 import { PrimaryButton, SecondaryButton } from "@/components/Button";
 import { Paper } from "@/components/Paper";
 import { IconUpload, IconCheck, IconX, IconPlus } from "@/components/icons";
-import type { Problem } from "@/lib/types";
+import { toProblem, type Problem } from "@/lib/types";
 
 const ANNET = "annet";
 const DESC_MAX = 280;
@@ -126,11 +126,23 @@ function DelRadForm() {
   const { displayName } = useProfile();
 
   const [problems, setProblems] = useState<Problem[]>([]);
-  const [topCategory, setTopCategory] = useState("helseogvelvare");
+  // Starter på kategorien til plagen man kom fra (?problem=…), ellers Helse.
+  // ?emne=<underkategori> eller ?kategori=<hovedkategori> (f.eks. fra
+  // Norske klestradisjoner) forhåndsvelger kategori også.
+  const [topCategory, setTopCategory] = useState(
+    () =>
+      HEALTH_SUBCATEGORIES.find((s) => s.problemSlugs.includes(searchParams.get("problem") ?? ""))?.topCategoryId ??
+      HEALTH_SUBCATEGORIES.find((s) => s.id === searchParams.get("emne"))?.topCategoryId ??
+      TOP_CATEGORIES.find((c) => c.id === searchParams.get("kategori"))?.id ??
+      "helseogvelvare"
+  );
   const [subcategoryId, setSubcategoryId] = useState(() => {
     const preselect = searchParams.get("problem");
+    const kategori = searchParams.get("kategori");
     return (
       HEALTH_SUBCATEGORIES.find((s) => s.problemSlugs.includes(preselect ?? ""))?.id ??
+      HEALTH_SUBCATEGORIES.find((s) => s.id === searchParams.get("emne"))?.id ??
+      HEALTH_SUBCATEGORIES.find((s) => s.topCategoryId === kategori)?.id ??
       HEALTH_SUBCATEGORIES[0].id
     );
   });
@@ -184,7 +196,7 @@ function DelRadForm() {
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "problems"), (snap) => {
       const list = snap.docs
-        .map((d) => ({ id: d.id, ...(d.data() as Omit<Problem, "id">) }))
+        .map((d) => toProblem(d.id, d.data() as Omit<Problem, "id">))
         .sort((a, b) => a.name.localeCompare(b.name));
       setProblems(list);
     });
@@ -308,7 +320,7 @@ function DelRadForm() {
   return (
     <main
       className="relative flex min-h-screen flex-col"
-      style={{ background: "#efe6cf", "--focus-ring": "#a93415" } as React.CSSProperties}
+      style={{ background: "#EFEADE", "--focus-ring": "#a93415" } as React.CSSProperties}
     >
       {/* Sidehode — samme mørke .phead-mønster som resten av siten, ingen
           ikonboks her (fasiten har ingen for skjema-siden; det er en
@@ -344,7 +356,7 @@ function DelRadForm() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden flex-1" style={{ background: "#f5eee0" }}>
+      <section className="relative overflow-hidden flex-1" style={{ background: "#EFEADE" }}>
         <Paper id="delrad-form" variant="light" />
         <div
           className="relative z-10 mx-auto grid grid-cols-1 items-start gap-x-[clamp(32px,5vw,80px)] gap-y-10 min-[961px]:grid-cols-[minmax(0,1fr)_minmax(260px,360px)]"
@@ -354,7 +366,7 @@ function DelRadForm() {
             onSubmit={handleSubmit}
             noValidate
             className="relative max-w-[860px] rounded-[6px] p-1.5"
-            style={{ background: "#faf5ea", boxShadow: "inset 0 0 0 1.5px #6d685c" }}
+            style={{ background: "#EFEADE", boxShadow: "inset 0 0 0 1.5px #6d685c" }}
           >
             <div
               className="flex flex-col gap-11 rounded-[2px]"

@@ -3,19 +3,19 @@ import { Paper } from "@/components/Paper";
 import { ShareAdviceBox } from "@/components/ShareAdviceBox";
 
 export const metadata = {
-  title: "Om oss | RAVN",
-  description: "Hva RAVN er, og hvorfor vi samler gamle husråd på nytt.",
+  title: "Om oss | Rådbanken",
+  description: "Hva Rådbanken er, og hvorfor vi samler gamle husråd på nytt.",
 };
 
 // Bygget etter design/design_handoff_radbanken_forside/fasit/mal-artikkel-dybde.html
 // ("README.md: mal-artikkel-dybde.html: redaksjonell... Gjelder Om oss"),
-// samme mønster som /artikkel/nordisk-rad. Ingen toppbilde her (i motsetning
-// til nordisk-rad-artikkelen) — denne siden handler om siten selv, ikke et
+// samme mønster som /artikkel/norske-klestradisjoner. Ingen toppbilde her (i motsetning
+// til klestradisjon-artikkelen) — denne siden handler om siten selv, ikke et
 // konkret tema med et naturlig fotomotiv, så hodet er en vanlig mørk .phead
 // (som /alle) i stedet for det delvis mørke båndet bak et bilde.
 export default function OmOssPage() {
   return (
-    <main className="relative" style={{ background: "#f5eee0" }}>
+    <main className="relative" style={{ background: "#EFEADE" }}>
       <header className="relative overflow-hidden" style={{ background: "#111110" }}>
         <Paper id="om-oss-head" variant="dark" mottle={false} />
         <div
@@ -60,14 +60,14 @@ export default function OmOssPage() {
             Denne kunnskapen ble delt fra menneske til menneske, fra én generasjon til den neste.
           </p>
           <p className="mt-5">
-            <strong style={{ color: "#111110" }}>RAVN er laget for å ta vare på den.</strong>
+            <strong style={{ color: "#111110" }}>Rådbanken er laget for å ta vare på den.</strong>
           </p>
           <p className="mt-5">
             Her samler vi kjerringråd, husråd, lifehacks, reparasjonstips, mattradisjoner,
             naturkunnskap og andre små og store erfaringer fra hverdagen.
           </p>
           <p className="mt-5">
-            Men RAVN er ikke et ferdig arkiv. <strong style={{ color: "#111110" }}>Det er et arkiv som vokser.</strong>
+            Men Rådbanken er ikke et ferdig arkiv. <strong style={{ color: "#111110" }}>Det er et arkiv som vokser.</strong>
           </p>
           <p className="mt-5">
             Du kan dele det du selv har lært. Du kan fortelle hva som fungerte for deg, eller hva
@@ -93,7 +93,7 @@ export default function OmOssPage() {
                 En liten viktig forskjell
               </p>
               <p className="m-0 text-[17px] leading-[1.6]">
-                RAVN samler erfaringsbaserte råd. At et råd har fungert for én person, betyr
+                Rådbanken samler erfaringsbaserte råd. At et råd har fungert for én person, betyr
                 ikke nødvendigvis at det fungerer for alle. Stemmer og erfaringer kan gi en
                 pekepinn, men er ikke det samme som faglig dokumentasjon.
               </p>

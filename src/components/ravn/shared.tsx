@@ -1,10 +1,11 @@
 import type { Remedy } from "@/lib/types";
 
 // Felles for RAVN-seksjonene (design_handoff_ravn_trinnvis). Ikonene finnes
-// bare for de tre kategoriene Rådbanken faktisk har — kopiert fra
-// handoffens uploads/ (Helse.svg, Hus_og_hjem_1.svg, Mat_og_konservering.svg).
+// for de fire kategoriene siden har, kopiert fra handoffens uploads/
+// (Helse.svg, Skjønnhet.png, Hus_og_hjem_1.svg, Mat_og_konservering.svg).
 const ICONS: Record<string, string> = {
   helseogvelvare: "/ravn/icons/helseogvelvare.svg",
+  skjonnhet: "/ravn/icons/skjonnhet.png",
   husoghjem: "/ravn/icons/husoghjem.svg",
   matkonservering: "/ravn/icons/matkonservering.svg",
 };

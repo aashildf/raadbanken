@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lora, Figtree, IBM_Plex_Mono, Alegreya, Source_Sans_3 } from "next/font/google";
+import { Lora, Figtree, IBM_Plex_Mono, Alegreya, Source_Sans_3, Cormorant, Jost } from "next/font/google";
 import { DisclaimerGate } from "@/components/DisclaimerGate";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
@@ -47,8 +47,24 @@ const sourceSans = Source_Sans_3({
   weight: ["400", "500", "600", "700"],
 });
 
+// Ny forside v9 (design_handoff_radbanken_v9, src/components/rb9): Cormorant
+// til overskrifter, sitater og tall, Jost til brødtekst og etiketter. Brukes
+// bare i .rb9-seksjonene.
+const cormorant = Cormorant({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+});
+
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
 export const metadata: Metadata = {
-  title: "RAVN",
+  title: "Rådbanken",
   description: "Del og finn erfaringer med gamle husråd og hjemmeremedier",
 };
 
@@ -60,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="nb"
-      className={`${lora.variable} ${figtree.variable} ${ibmPlexMono.variable} ${alegreya.variable} ${sourceSans.variable} h-full antialiased`}
+      className={`${lora.variable} ${figtree.variable} ${ibmPlexMono.variable} ${alegreya.variable} ${sourceSans.variable} ${cormorant.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <SiteHeader />
@@ -68,6 +84,16 @@ export default function RootLayout({
         <Footer />
         <DisclaimerGate />
         <GrainOverlay />
+        {/* SVG-filter for "stemplet"-kanten på rådkortene (.ravn-card::before
+            i globals.css): forskyver kanten litt tilfeldig, så den ser ut som
+            blekk fra et stempel i stedet for en helt rett linje. */}
+        <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+          <filter id="ravn-ink-edge" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves={1} seed={7} result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale={1.1} xChannelSelector="R" yChannelSelector="G" result="moved" />
+            <feGaussianBlur in="moved" stdDeviation={0.25} />
+          </filter>
+        </svg>
       </body>
     </html>
   );

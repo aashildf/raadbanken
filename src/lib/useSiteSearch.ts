@@ -5,7 +5,7 @@ import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { synonymsForSlug } from "@/lib/categories";
 import { bestPartialSimilarity } from "@/lib/fuzzy";
-import type { Problem, Remedy } from "@/lib/types";
+import { toProblem, type Problem, type Remedy } from "@/lib/types";
 
 export type SiteSearchResult = { type: "problem" | "remedy"; id: string; label: string; sub: string };
 export type SiteSearchSuggestion = { type: "problem" | "remedy"; id: string; label: string };
@@ -20,7 +20,7 @@ export function useSiteSearch() {
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "problems"), (snap) => {
-      setProblems(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Problem, "id">) })));
+      setProblems(snap.docs.map((d) => toProblem(d.id, d.data() as Omit<Problem, "id">)));
     });
     return unsub;
   }, []);
