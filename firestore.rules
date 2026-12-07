@@ -53,5 +53,63 @@ service cloud.firestore {
       allow delete: if request.auth != null && saveId.matches('.*_' + request.auth.uid);
       allow update: if false;
     }
+
+    // Ravnerådet: alle kan spørre og svare. hidden settes bare fra
+    // Firebase-konsollen (skjuler rapportert innhold), aldri fra appen.
+    match /questions/{questionId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['title', 'body', 'categoryId', 'authorName', 'uid', 'createdAt', 'answerCount', 'hidden'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 5
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 3000
+        && request.resource.data.categoryId is string
+        && request.resource.data.authorName is string
+        && request.resource.data.authorName.size() <= 40
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.answerCount == 0
+        && request.resource.data.hidden == false;
+      // Eneste endring appen får gjøre: telle opp ett svar.
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answerCount'])
+        && request.resource.data.answerCount == resource.data.answerCount + 1;
+      allow delete: if false;
+
+      match /answers/{answerId} {
+        allow read: if true;
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['text', 'authorName', 'uid', 'createdAt', 'usefulUids', 'hidden'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 2
+          && request.resource.data.text.size() <= 3000
+          && request.resource.data.authorName is string
+          && request.resource.data.authorName.size() <= 40
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.usefulUids == []
+          && request.resource.data.hidden == false;
+        // «Nyttig»: man kan bare legge til eller fjerne seg selv.
+        allow update: if request.auth != null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usefulUids'])
+          && (
+            request.resource.data.usefulUids.toSet() == resource.data.usefulUids.toSet().union([request.auth.uid].toSet())
+            || request.resource.data.usefulUids.toSet() == resource.data.usefulUids.toSet().difference([request.auth.uid].toSet())
+          );
+        allow delete: if false;
+      }
+    }
+
+    match /reports/{reportId} {
+      allow read, update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['path', 'uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.path is string
+        && request.resource.data.path.size() < 300
+        && request.resource.data.createdAt == request.time;
+    }
   }
 }
