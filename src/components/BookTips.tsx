@@ -113,7 +113,7 @@ function BookDetailModal({ book, onClose }: { book: BookTip; onClose: () => void
         className="relative flex w-full max-w-[640px] flex-col overflow-hidden rounded-[6px] p-1.5 transition-[opacity,transform] duration-300"
         style={{
           maxHeight: "88vh",
-          background: "#faf5ea",
+          background: "#EFEADE",
           boxShadow: "inset 0 0 0 1.5px #6d685c, 0 30px 70px rgba(17,17,16,.35)",
           opacity: visible ? 1 : 0,
           transform: visible ? "none" : "translateY(12px)",
@@ -125,7 +125,7 @@ function BookDetailModal({ book, onClose }: { book: BookTip; onClose: () => void
           <button
             onClick={handleClose}
             aria-label="Lukk"
-            className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-[2px] bg-[#faf5ea] text-[#111110] shadow-[inset_0_0_0_1px_#6d685c] transition-colors duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] hover:bg-[#111110] hover:text-[#f5eee0]"
+            className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-[2px] bg-[#EFEADE] text-[#111110] shadow-[inset_0_0_0_1px_#6d685c] transition-colors duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)] hover:bg-[#111110] hover:text-[#f5eee0]"
           >
             <IconX className="h-[18px] w-[18px]" />
           </button>
@@ -163,7 +163,7 @@ function BookDetailModal({ book, onClose }: { book: BookTip; onClose: () => void
               {book.review.note && (
                 <p
                   className="m-0 flex items-start gap-2.5 rounded-[2px] px-4 py-3.5 text-sm leading-[1.5]"
-                  style={{ background: "#e9e3d6", color: "#3d3a33" }}
+                  style={{ background: "#DBDAD0", color: "#3d3a33" }}
                 >
                   <IconAlertTriangle className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#6d685c]" />
                   <span>{book.review.note}</span>

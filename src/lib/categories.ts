@@ -54,7 +54,7 @@ export const HEALTH_SUBCATEGORIES: Subcategory[] = [
   {
     id: "muskel",
     name: "Muskel & ledd",
-    problemSlugs: ["forstuet-fot", "muskel-og-leddsmerter"],
+    problemSlugs: ["forstuet-fot", "forstuing", "muskel-og-leddsmerter"],
     synonyms: ["vrikket ankel", "hevelse", "forstuing", "verk", "stivhet", "leddgikt"],
     topCategoryId: "helseogvelvare",
   },
@@ -65,13 +65,13 @@ export const HEALTH_SUBCATEGORIES: Subcategory[] = [
     synonyms: ["uvelhet", "oppkast", "reisesyke", "treg mage", "sure oppstøt", "fordøyelse"],
     topCategoryId: "helseogvelvare",
   },
-  // --- Hud, hår & skjønnhet (del av "Helse & velvære") ---
+  // --- Skjønnhet (egen hovedkategori, skilt ut fra Helse) ---
   {
     id: "haret",
     name: "Håret",
     problemSlugs: ["haret"],
     synonyms: ["hårpleie", "hårkur", "hårvekst", "tørt hår"],
-    topCategoryId: "helseogvelvare",
+    topCategoryId: "skjonnhet",
     image: "/pictures/menupictures/hair_pexels-pixabay-255339.jpg",
   },
   {
@@ -79,7 +79,7 @@ export const HEALTH_SUBCATEGORIES: Subcategory[] = [
     name: "Ansiktet",
     problemSlugs: ["ansiktet"],
     synonyms: ["ansiktsmaske", "hudpleie", "tørr hud", "uren hud"],
-    topCategoryId: "helseogvelvare",
+    topCategoryId: "skjonnhet",
     image: "/pictures/menupictures/hud_pexels-boom-12585771.jpg",
   },
   {
@@ -87,7 +87,7 @@ export const HEALTH_SUBCATEGORIES: Subcategory[] = [
     name: "Poser under øynene",
     problemSlugs: ["poser-under-oynene"],
     synonyms: ["hovne øyne", "trøtte øyne", "øyeposer"],
-    topCategoryId: "helseogvelvare",
+    topCategoryId: "skjonnhet",
   },
   {
     id: "velvaere",
@@ -164,6 +164,49 @@ export const HEALTH_SUBCATEGORIES: Subcategory[] = [
     synonyms: ["skitten mikro", "rengjøre mikrobølgeovn"],
     topCategoryId: "husoghjem",
   },
+  // --- Håndverk under Kultur (lagt til 2026-12-01, fra Norske klestradisjoner) ---
+  {
+    id: "strikking",
+    name: "Strikking",
+    problemSlugs: ["strikketradisjoner"],
+    synonyms: ["strikk","strikkeoppskrift","mønster","lusekofte","selbuvotter","kofte","tobandsstrikk","votter","sokker"],
+    topCategoryId: "kultur",
+  },
+  {
+    id: "bunad",
+    name: "Bunad & folkedrakt",
+    problemSlugs: ["bunadsom"],
+    synonyms: ["bunad","bunadsøm","folkedrakt","sølv","festdrakt"],
+    topCategoryId: "kultur",
+  },
+  {
+    id: "ull",
+    name: "Ull & spinning",
+    problemSlugs: ["ull-og-spinning"],
+    synonyms: ["ull","karding","spinning","rokk","garn","råull","spælsau","norsk ull"],
+    topCategoryId: "kultur",
+  },
+  {
+    id: "gamle-plagg",
+    name: "Gamle plagg & søm",
+    problemSlugs: ["gamle-klesplagg"],
+    synonyms: ["søm","sy","stoppe","lappe","snitt","gamle klær","reparere klær"],
+    topCategoryId: "kultur",
+  },
+  {
+    id: "tekstil",
+    name: "Tekstilhåndverk",
+    problemSlugs: ["tekstilhandverk"],
+    synonyms: ["veving","vev","broderi","brodere","toving","tove","brikkevev"],
+    topCategoryId: "kultur",
+  },
+  {
+    id: "materialer",
+    name: "Materialer & teknikker",
+    problemSlugs: ["tradisjonelle-materialer"],
+    synonyms: ["lin","vadmel","skinn","plantefarging","farging","naturmaterialer"],
+    topCategoryId: "kultur",
+  },
 ];
 
 // `d` = ikonsti til bruk i navbarens Utforsk-mega-meny, mobilmenyen og
@@ -173,7 +216,7 @@ export const HEALTH_SUBCATEGORIES: Subcategory[] = [
 // Disse TOP_CATEGORIES er den ENE reelle kategori-taksonomien på siten;
 // mega-menyen avleder nå alt herfra i stedet for å vise sin egen liste.
 //
-// Ryddet 2026-10-10 (Åshild): gikk fra fem kategorier (inkl. "Gode gamle" og
+// Ryddet 2026-10-10: gikk fra fem kategorier (inkl. "Gode gamle" og
 // "Skjønnhet" som egne) til tre, siden "Gode gamle" var for uspesifikt og
 // reelt sett dekket alt på siten, og "Skjønnhet" hører naturlig sammen med
 // kroppslige plager. "Lifehacks"/"Kjerringråd"/"Kultur"/"Planter & urter"
@@ -181,30 +224,77 @@ export const HEALTH_SUBCATEGORIES: Subcategory[] = [
 // hele siten/arkivet, eller allerede egne sider (Historie og kultur,
 // Medisinplanter) — "Lifehacks" lever videre som rammingen på forsidens
 // "Nye trender"-seksjon i stedet for en tom sidestilt kategori.
+//
+// Utvidet 2026-11-23: alle åtte temaene fra forside v9 er nå
+// kategorier (Reparasjon, Lifehacks, Dyr og Kultur lagt til).
 export const TOP_CATEGORIES = [
   {
     id: "helseogvelvare",
-    name: "Helse & velvære",
+    // id-en er beholdt (helseogvelvare) så eksisterende lenker virker.
+    name: "Helse",
     enabled: true,
     image: "/pictures/helse.jpg",
-    tagline: "Gamle husråd for kropp, hud og sinn, fra forkjølelse og hodepine til hår og velvære.",
+    tagline: "Råd mot hverdagsplager, fra forkjølelse til vond rygg. Prøvd av folk flest, vurdert av like mange.",
     d: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z",
+  },
+  {
+    id: "skjonnhet",
+    name: "Skjønnhet",
+    enabled: true,
+    image: "/pictures/ny_skjonnhet.png",
+    tagline: "Hud og hår, med det du allerede har i skapet.",
+    d: "M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8",
   },
   {
     id: "husoghjem",
     name: "Hus & hjem",
     enabled: true,
-    image: "/pictures/husoghjem.jpg",
+    image: "/pictures/ny_husoghjem.png",
+    // Utklipp (gjennomsiktig PNG) som vises stort på forsiden når man peker på temaet.
+    cutout: "/utklipp_husoghjem.png",
     tagline: "Praktiske triks for et rent og ryddig hjem.",
     d: "M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z",
+  },
+  {
+    id: "reparasjon",
+    name: "Reparasjon",
+    enabled: true,
+    image: "/pictures/tommelskade.png",
+    tagline: "Fiks det selv: små reparasjoner med enkle midler og gamle knep.",
+    d: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z",
   },
   {
     id: "matkonservering",
     name: "Mat & konservering",
     enabled: true,
-    image: "/pictures/tyttebaer2.png",
+    image: "/pictures/ny_matogkonservering2.png",
+    cutout: "/pictures/scene/utklipp_fiske.png",
     tagline: "Å sanke fra naturen og ta vare på det du finner: bær, urter og frukt gjennom sesongen.",
     d: "M8 2h8v3H8ZM7 5h10l1 3v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8Z M6 12h12",
+  },
+  {
+    id: "lifehacks",
+    name: "Lifehacks",
+    enabled: true,
+    image: "/pictures/husoghjem.jpg",
+    tagline: "Smarte snarveier i hverdagen, med sitron, natron og eddik.",
+    d: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3Z",
+  },
+  {
+    id: "dyr",
+    name: "Dyr",
+    enabled: true,
+    image: "/pictures/kategorier/dyr.jpg",
+    tagline: "Råd for hund, katt og andre dyr i hus og hage.",
+    d: "M5 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM19 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM12 12c-3 0-5 4-5 6a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2c0-2-2-6-5-6Z",
+  },
+  {
+    id: "kultur",
+    name: "Kultur",
+    enabled: true,
+    image: "/pictures/skibilde.png",
+    tagline: "Ordtak, skikker, håndverk og historiene bak de gamle rådene.",
+    d: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2ZM4 19V5M8 7h7",
   },
 ];
 
@@ -214,6 +304,7 @@ export const ACUTE_RISK_SLUGS = [
   "hodepine",
   "muskel-og-leddsmerter",
   "forstuet-fot",
+  "forstuing",
   "kvalme",
   "halsbrann",
   "forstoppelse",

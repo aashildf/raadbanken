@@ -9,7 +9,8 @@ import { TOP_CATEGORIES } from "@/lib/categories";
 import { CategorySubcategoryList } from "@/components/CategorySubcategoryList";
 import { Paper } from "@/components/Paper";
 import { ShareAdviceBox } from "@/components/ShareAdviceBox";
-import type { Problem } from "@/lib/types";
+import { NyeTrender } from "@/components/NyeTrender";
+import { toProblem, type Problem } from "@/lib/types";
 
 // "Alle råd" — fasit/mal-liste-dybde.html sin .phead-variant uten ikonboks
 // (se kommentaren i den filen: "«Alle råd»: samme header uten ikonboks,
@@ -23,13 +24,13 @@ export default function AllePage() {
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "problems"), (snap) => {
-      setProblems(snap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<Problem, "id">) })));
+      setProblems(snap.docs.map((d) => toProblem(d.id, d.data() as Omit<Problem, "id">)));
     });
     return unsub;
   }, []);
 
   return (
-    <main className="relative flex min-h-screen flex-col" style={{ background: "#efe6cf" }}>
+    <main className="relative flex min-h-screen flex-col" style={{ background: "#EFEADE" }}>
       <header className="relative overflow-hidden" style={{ background: "#111110" }}>
         <Paper id="alle-head" variant="dark" mottle={false} />
         <div
@@ -73,7 +74,7 @@ export default function AllePage() {
               <a
                 key={cat.id}
                 href={`#${cat.id}`}
-                className="inline-flex rounded-[2px] px-4 py-2.5 font-figtree text-[13px] font-semibold text-[#efe6cf] shadow-[inset_0_0_0_1px_rgba(239,230,207,0.4)] transition-colors hover:bg-[#efe6cf] hover:text-[#111110]"
+                className="inline-flex rounded-[2px] px-4 py-2.5 font-figtree text-[13px] font-semibold text-[#efe6cf] shadow-[inset_0_0_0_1px_rgba(239,230,207,0.4)] transition-colors hover:bg-[#EFEADE] hover:text-[#111110]"
               >
                 {cat.name}
               </a>
@@ -82,16 +83,18 @@ export default function AllePage() {
         </div>
       </header>
 
-      <section className="relative flex-1 overflow-hidden" style={{ background: "#efe6cf" }}>
+      <section className="relative flex-1 overflow-hidden" style={{ background: "#EFEADE" }}>
         <Paper id="alle-list" variant="light" />
         <div
           className="relative z-10 mx-auto flex flex-col gap-20"
           style={{ maxWidth: 1480, paddingInline: "clamp(20px,3vw,40px)", paddingBlock: "48px 72px" }}
         >
+          {/* Nye trender, flyttet hit fra forsiden: det ferskeste først, så arkivet. */}
+          <NyeTrender className="w-full max-w-[920px]" />
           {TOP_CATEGORIES.map((cat) => (
             <section key={cat.id} id={cat.id} className="scroll-mt-28">
               <div className="mb-7 flex items-center gap-5">
-                <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[6px] p-[5px] shadow-[inset_0_0_0_1px_#6d685c]" style={{ background: "#faf5ea" }}>
+                <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[6px] p-[5px] shadow-[inset_0_0_0_1px_#6d685c]" style={{ background: "#EFEADE" }}>
                   <div className="relative h-full w-full overflow-hidden rounded-[2px]">
                     <Image src={cat.image} alt="" fill sizes="66px" className="object-cover" />
                   </div>

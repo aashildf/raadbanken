@@ -116,9 +116,9 @@ const SECONDARY_BASE =
   "group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-[31px] py-[17px] font-figtree text-xs font-semibold uppercase tracking-[0.2em] leading-none transition-colors delay-[60ms] duration-[550ms] [transition-timing-function:cubic-bezier(0.3,0.6,0.25,1)]";
 
 const SECONDARY_TONE_CLASS = {
-  dark: "border border-[#cdc6b4] text-[#efe6cf] hover:bg-[#efe6cf] hover:text-[#111110] hover:[-webkit-text-stroke:0.35px]",
+  dark: "border border-[#cdc6b4] text-[#efe6cf] hover:bg-[#EFEADE] hover:text-[#111110] hover:[-webkit-text-stroke:0.35px]",
   terracotta: "border border-[#a93415] text-[#a93415] hover:bg-[#a93415] hover:text-[#f4f0e6]",
-  light: "border border-[#cdc6b4] text-[#111110] hover:bg-[#e9e3d6]",
+  light: "border border-[#cdc6b4] text-[#111110] hover:bg-[#DBDAD0]",
   // rb-btn--on-light (komponent-modal.html) — olivegrønn kontur/tekst, fylles
   // oliven ved hover/trykket. Brukes der knappen ligger på lys papirbunn og
   // trenger en rolegere farge enn terrakotta (f.eks. Stem/Lagre i
@@ -132,6 +132,10 @@ const SECONDARY_TONE_CLASS = {
   // hover i stedet.
   // Nå samme som PrimaryButton: fylt svart, ember ved hover.
   forest: "bg-[#111110] text-[#f4f0e6] hover:bg-[#a93415]",
+  // ENDRING-oliven.md pkt. 2: "Del et råd" i navbaren. Kun omriss, aldri
+  // fyll: kant og tekst blir oliven ved hover, og ingen korn tones inn.
+  outline:
+    "border border-[#2b241c] bg-transparent text-[#2b241c] !delay-0 !duration-[250ms] [transition-property:border-color,color] hover:border-[#4a4b36] hover:text-[#4a4b36]",
 } as const;
 
 // Toner som er fylt fra start (ikke kontur-til-fylt ved hover, se "forest"
@@ -152,6 +156,7 @@ const SECONDARY_GRAIN_VARIANT: Record<keyof typeof SECONDARY_TONE_CLASS, "light"
   terracotta: "dark",
   olive: "dark",
   forest: "dark",
+  outline: "light", // brukes ikke: outline får ingen korn (se SecondaryButton)
 };
 
 // Papirtekstur.md, tabellen: "Sekundærknapper: light (uten flekker),
@@ -193,7 +198,7 @@ export function SecondaryButton(props: SecondaryLinkProps | SecondaryNativeButto
     <>
       {isFilled ? (
         <Paper id={`btn-secondary-${id}`} variant="dark" mottle={false} />
-      ) : (
+      ) : tone === "outline" ? null : (
         <SecondaryGrain id={`btn-secondary-${id}`} variant={SECONDARY_GRAIN_VARIANT[tone]} />
       )}
       <span className="relative z-10 flex items-center gap-2">{children}</span>
@@ -215,5 +220,17 @@ export function SecondaryButton(props: SecondaryLinkProps | SecondaryNativeButto
     <button className={classes} {...rest}>
       {content}
     </button>
+  );
+}
+
+// Fløyelsknappen fra hero-scenen (design_handoff_scene): oliven pille med
+// fløyelstekstur og myk lys/skygge, så den ser ut som stoff, ikke en flat
+// flate. Stilen ligger i .btn-velvet i globals.css. Brukes til hovedhandlingen
+// i heroen («Del det du vet»), ikke som erstatning for PrimaryButton ellers.
+export function VelvetButton({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <Link href={href} className={`btn-velvet ${className}`}>
+      {children}
+    </Link>
   );
 }

@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Paper } from "@/components/Paper";
 
-// "Artikler" — tre kort: bilde 4/3, kicker i Ember, tittel i Alegreya og
-// ingress. Ett kort har svart flate med tekst i stedet for bilde, som i
-// prototypen. Artiklene er Rådbankens egne (src/app/artikkel/*), med
-// titlene og ingressene fra sidenes egen metadata. Lesetid er utelatt,
+// "Artikler": tre kort med bilde 4/3, kicker i Ember, tittel i Alegreya og
+// ingress. Klestradisjoner-kortet bruker skibildet i svart-hvitt, som på
+// artikkelsiden. Artiklene er Rådbankens egne (src/app/artikkel/*), med
+// titlene og ingressene fra sidenes egen metadata. Ukens boktips kan stå
+// ved siden av (aside), siden begge deler er lesestoff. Lesetid er utelatt,
 // siden den ikke finnes for alle.
 const ARTICLES = [
   {
@@ -16,12 +16,13 @@ const ARTICLES = [
     image: "/pictures/menupictures/tyytebaer_pexels-sandra-seitamaa-89384773-9669197.jpg",
   },
   {
-    href: "/artikkel/nordisk-rad",
+    href: "/artikkel/norske-klestradisjoner",
     kicker: "Kultur",
-    title: "Nordisk råd: en hyllest til den værbitte sjel",
-    lead: "Om nødvendigheten av kulde, stillhet og ull.",
-    // Ikke et sitat: ordene fra artikkelens egen ingress, satt stort.
-    quote: "Kulde, stillhet og ull.",
+    title: "Norske klestradisjoner: ull, vadmel og lag på lag",
+    lead: "Hvordan folk i Norge har holdt varmen opp gjennom tidene, og hva som faktisk virket.",
+    image: "/pictures/skibilde.png",
+    // Gammelt vinterbilde, holdt i svart-hvitt som på artikkelsiden.
+    grayscale: true,
   },
   {
     href: "/artikkel/syrin",
@@ -32,9 +33,9 @@ const ARTICLES = [
   },
 ] as const;
 
-export function RavnArticles() {
+export function RavnArticles({ aside }: { aside?: React.ReactNode }) {
   return (
-    <section className="ravn-section" aria-labelledby="ravn-articles-h">
+    <section className="ravn-section" style={{ paddingTop: "clamp(56px,7vw,104px)" }} aria-labelledby="ravn-articles-h">
       <div className="ravn-wrap">
         <div className="ravn-head">
           <h2 id="ravn-articles-h" className="ravn-h2">
@@ -42,28 +43,20 @@ export function RavnArticles() {
           </h2>
           <span className="ravn-meta">Artikler om planter, urter og det vi ikke må glemme</span>
         </div>
-        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,320px),1fr))", gap: "clamp(20px,2.4vw,36px)" }}>
+        <div className="ravn-art-layout">
+        <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,240px),1fr))", gap: "clamp(20px,2.4vw,36px)" }}>
           {ARTICLES.map((a) => (
             <Link key={a.href} href={a.href} className="group flex flex-col gap-3.5" style={{ color: "var(--ravn-ink)", textDecoration: "none" }}>
-              {"image" in a ? (
-                <span className="relative block overflow-hidden" style={{ aspectRatio: "4/3", borderRadius: 6, background: "var(--ravn-sand)" }}>
-                  <Image
-                    src={a.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 720px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-                  />
-                </span>
-              ) : (
-                <span
-                  className="ravn-serif relative flex items-center justify-center overflow-hidden text-center italic"
-                  style={{ aspectRatio: "4/3", borderRadius: 6, background: "#11120e", padding: "0 10%", fontSize: "clamp(26px,2.4vw,36px)", lineHeight: 1.2, color: "#f3f0e8" }}
-                >
-                  <Paper id="ravn-art-dark" variant="dark" />
-                  <span className="relative z-[3]">{a.quote}</span>
-                </span>
-              )}
+              <span className="relative block overflow-hidden" style={{ aspectRatio: "4/3", borderRadius: 6, background: "var(--ravn-sand)" }}>
+                <Image
+                  src={a.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 720px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                  style={"grayscale" in a && a.grayscale ? { filter: "grayscale(1) contrast(1.05) sepia(.08)" } : undefined}
+                />
+              </span>
               <span style={{ fontSize: 13, fontWeight: 600, color: "var(--ravn-muted)" }}>{a.kicker}</span>
               <span
                 className="ravn-serif group-hover:underline"
@@ -74,6 +67,8 @@ export function RavnArticles() {
               <span style={{ fontSize: 16, lineHeight: 1.55, color: "var(--ravn-text3)" }}>{a.lead}</span>
             </Link>
           ))}
+        </div>
+        {aside && <aside className="ravn-art-aside">{aside}</aside>}
         </div>
       </div>
     </section>
